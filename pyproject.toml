@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a3-stitcher"
+description = "Join two overlapping A4 scans into one true-size A3 page"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nordine Oural" }]
+keywords = ["scanner", "stitching", "A3", "A4", "opencv", "tkinter"]
+dynamic = ["version", "dependencies"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.gui-scripts]
+a3-stitcher = "a3_stitcher:main"
+
+[tool.setuptools]
+py-modules = ["a3_stitcher"]
+
+[tool.setuptools.dynamic]
+version = { attr = "a3_stitcher.__version__" }
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "examples"]
