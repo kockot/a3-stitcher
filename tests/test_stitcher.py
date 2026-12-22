@@ -107,3 +107,7 @@ def test_two_page_pdf(tmp_path):
     page = st.load_page(path, 1)
     assert page.size_mm == pytest.approx((210, 297), abs=0.5)
     assert page.img[50, 50, 0] > 200 > page.img[50, 50, 1]
+
+
+def test_version_is_a_release_number():
+    assert len(st.__version__.split(".")) == 3

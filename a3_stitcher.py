@@ -1149,7 +1149,43 @@ class App(tk.Tk):
         self.run("Saving…", work, lambda _: self.status.config(text=f"Saved {path}"))
 
 
+def self_check():
+    """Exercise every bundled library once. Used to test the packaged app."""
+    import tempfile
+    app = App()
+    app.withdraw()
+    ImageTk.PhotoImage(Image.new("RGB", (8, 8)), master=app)
+    rng = np.random.default_rng(0)
+    sheet = np.full((1170, 1500, 3), 250, np.uint8)     # 100 dpi
+    for x, y, w, h in rng.integers((0, 0, 10, 10), (1450, 1130, 60, 60), (400, 4)):
+        cv2.rectangle(sheet, (int(x), int(y)), (int(x + w), int(y + h)), (30, 30, 30), 2)
+    with tempfile.TemporaryDirectory() as folder:
+        pages = []
+        for i, left in enumerate((0, 1500 - 827)):
+            path = str(Path(folder) / f"{i}.pdf")
+            save_image(sheet[:, left:left + 827].copy(), path, 100)
+            pages.append(load_page(path))
+        t, _ = align(*pages)
+        wanted = (1500 - 827) / 100 * MM_PER_INCH
+        if np.abs(t[:2, 2] - [wanted, 0]).max() > 0.5:
+            raise StitchError("The test pages were not joined correctly.")
+        bend = measure_bend(*pages, t)
+        page, _ = compose(*pages, t, 100, clean=True, bend=bend)
+        for ext in ("pdf", "png", "tif", "jpg"):
+            save_image(page, str(Path(folder) / f"out.{ext}"), 100)
+    app.destroy()
+
+
 def main():
+    if sys.argv[1:] == ["--self-check"]:
+        try:
+            self_check()
+        except Exception:
+            import traceback
+            if sys.stderr:              # None in the windowed Windows app
+                traceback.print_exc()
+            sys.exit(1)
+        return
     if sys.platform == "win32":             # sharp display on scaled screens
         import ctypes
         try:

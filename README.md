@@ -21,10 +21,17 @@ is A3 and the scanner is not.
 
 Everything runs on your computer; no scan is sent anywhere.
 
-## Install
+## Download for Windows
 
-Python 3.9 or later. A virtual environment avoids version conflicts with other
-projects.
+Get `A3Stitcher.exe` from the
+[latest release](https://github.com/kockot/a3-stitcher/releases/latest). It
+needs no installation. It is not signed, so Windows may ask for confirmation
+the first time; start-up takes a few seconds.
+
+## Install from source
+
+Python 3.11 or later; 3.14 is recommended. A virtual environment avoids version
+conflicts with other projects.
 
 Windows:
 
@@ -95,6 +102,15 @@ Scans can also be given on the command line:
 ```
 python -m pip install -e ".[test]"
 python -m pytest
+```
+
+To publish a new version, change `__version__` in `a3_stitcher.py`, commit, then
+push a matching tag. GitHub builds `A3Stitcher.exe`, tests it and attaches it to
+a new release:
+
+```
+git tag v1.0.1
+git push origin v1.0.1
 ```
 
 The example scans are an invented drawing made by `examples/make_example.py`.
