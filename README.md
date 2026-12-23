@@ -3,6 +3,11 @@
 Join two overlapping A4 scans into one true-size A3 page, for when the document
 is A3 and the scanner is not.
 
+**Prefer not to install anything?** Use the
+[web version](https://kockot.github.io/a3-stitcher-web/)
+([its project](https://github.com/kockot/a3-stitcher-web)): the same tool as a
+single page in your browser.
+
 ![Two scans with their matching areas](docs/scans.png)
 ![The stitched A3 page](docs/result.png)
 
@@ -28,7 +33,7 @@ Get `A3Stitcher.exe` from the
 needs no installation. It is not signed, so Windows may ask for confirmation
 the first time; start-up takes a few seconds.
 
-## Install from source
+## Run from source
 
 Python 3.11 or later; 3.14 is recommended. A virtual environment avoids version
 conflicts with other projects.
@@ -51,17 +56,18 @@ venv/bin/python a3_stitcher.py
 
 On Debian or Ubuntu, Tk is a separate package: `sudo apt install python3-tk`.
 
-## Use
-
-1. **Open scans…** and choose two files, or one file with two pages.
-   To try it, use the two images in `examples/`.
-2. Drag a box around the same content on each scan. Wheel: zoom, right-drag:
-   move, double-click: fit.
-3. **Stitch**, then check the join in the result tab.
-4. **Save A3…**
-
 Scans can also be given on the command line:
 `python a3_stitcher.py left.jpg right.jpg`
+
+## Use
+
+1. **Open scans…** and choose two files, or one file with two pages. To try it,
+   use the two images in [`examples/`](examples).
+2. Drag a box around the same content on each scan. The boxes are optional.
+3. Click **Stitch**, then check the join in the result tab.
+4. Save the A3 page.
+
+Wheel: zoom. Right-drag: move. Double-click: fit.
 
 ### Result options
 
@@ -83,6 +89,13 @@ Scans can also be given on the command line:
   larger one shrinks the page, and the status bar says so.
 - When printing, choose "Actual size" to keep the scale of a plan. Do not
   measure near the join: stretching corrects the look, not the survey.
+
+### If the join is wrong
+
+- Draw the boxes on text or drawing, not on blank paper or a single long line.
+- Leave a wider overlap when scanning, 15 mm or more, and press the sheet flat.
+- If nothing matches, accept the offer to position the second scan by hand, then
+  use **right**, **down** and **turn**.
 
 ## How it works
 
